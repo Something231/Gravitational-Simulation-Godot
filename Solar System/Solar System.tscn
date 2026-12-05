@@ -7,8 +7,6 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_8haie"]
 material = SubResource("StandardMaterial3D_510q0")
-radius = 20.0
-height = 40.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7s2gp"]
 
@@ -21,6 +19,9 @@ script = ExtResource("1_q3v0f")
 
 [node name="Sun" type="Node3D" parent="Bodies" unique_id=713456196]
 script = ExtResource("1_7s2gp")
+mass = 1.9889999999999999
+mass_mult = 30.0
+radius = 3.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=511902532]
 mesh = SubResource("SphereMesh_8haie")
@@ -30,16 +31,19 @@ mesh = SubResource("SphereMesh_8haie")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=2070999440]
 shape = SubResource("SphereShape3D_7s2gp")
 
-[node name="Mercury" type="Node3D" parent="Bodies" unique_id=230796997]
+[node name="Earth" type="Node3D" parent="Bodies" unique_id=230796997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 script = ExtResource("1_7s2gp")
-body_color = Color(0.58046436, 0.598018, 0.28305352, 1)
+mass = 5.9719999999999995
+mass_mult = 24.0
+body_color = Color(3.5616756e-06, 0.6783902, 0.46749556, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Mercury" unique_id=540370357]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Earth" unique_id=540370357]
 mesh = SubResource("SphereMesh_8haie")
 
-[node name="Area3D" type="Area3D" parent="Bodies/Mercury" unique_id=842657594]
+[node name="Area3D" type="Area3D" parent="Bodies/Earth" unique_id=842657594]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Mercury/Area3D" unique_id=1799302710]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Earth/Area3D" unique_id=1799302710]
 shape = SubResource("SphereShape3D_7s2gp")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1340402949]
