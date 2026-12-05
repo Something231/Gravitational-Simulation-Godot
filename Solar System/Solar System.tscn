@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://verp0d647qhy"]
+
+[ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Solar System/GravityBody.gd" id="1_7s2gp"]
+[ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Solar System/Simulation.gd" id="1_q3v0f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_8haie"]
+material = SubResource("StandardMaterial3D_510q0")
+radius = 20.0
+height = 40.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7s2gp"]
+
+[node name="Node3D" type="Node3D" unique_id=218783710]
+
+[node name="Simulation Manager" type="Node" parent="." unique_id=1778316007]
+script = ExtResource("1_q3v0f")
+
+[node name="Bodies" type="Node3D" parent="." unique_id=2021657398]
+
+[node name="Sun" type="Node3D" parent="Bodies" unique_id=713456196]
+script = ExtResource("1_7s2gp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=511902532]
+mesh = SubResource("SphereMesh_8haie")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Sun" unique_id=1930486428]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=2070999440]
+shape = SubResource("SphereShape3D_7s2gp")
+
+[node name="Mercury" type="Node3D" parent="Bodies" unique_id=230796997]
+script = ExtResource("1_7s2gp")
+body_color = Color(0.58046436, 0.598018, 0.28305352, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Mercury" unique_id=540370357]
+mesh = SubResource("SphereMesh_8haie")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Mercury" unique_id=842657594]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Mercury/Area3D" unique_id=1799302710]
+shape = SubResource("SphereShape3D_7s2gp")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1340402949]
+transform = Transform3D(-0.99939084, -0.018622277, -0.029514521, 0, 0.8457278, -0.5336145, 0.03489837, -0.53328943, -0.84521264, 0, 0, 0)
