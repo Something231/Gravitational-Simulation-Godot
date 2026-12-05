@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Solar System/GravityBody.gd" id="1_7s2gp"]
 [ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Solar System/Simulation.gd" id="1_q3v0f"]
+[ext_resource type="Script" uid="uid://cmciy3xbq15ti" path="res://Solar System/camera_3d.gd" id="3_fgx5i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
 
@@ -19,7 +20,7 @@ script = ExtResource("1_q3v0f")
 
 [node name="Sun" type="Node3D" parent="Bodies" unique_id=713456196]
 script = ExtResource("1_7s2gp")
-mass = 1.9889999999999999
+mass = 1.989
 mass_mult = 30.0
 radius = 3.0
 
@@ -31,11 +32,16 @@ mesh = SubResource("SphereMesh_8haie")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=2070999440]
 shape = SubResource("SphereShape3D_7s2gp")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Bodies/Sun" unique_id=1050449500]
+light_color = Color(0.61646324, 0.52745515, 0.25528225, 1)
+light_energy = 5.0
+
 [node name="Earth" type="Node3D" parent="Bodies" unique_id=230796997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 script = ExtResource("1_7s2gp")
 mass = 5.9719999999999995
 mass_mult = 24.0
+circular_start = true
 body_color = Color(3.5616756e-06, 0.6783902, 0.46749556, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Earth" unique_id=540370357]
@@ -47,4 +53,6 @@ mesh = SubResource("SphereMesh_8haie")
 shape = SubResource("SphereShape3D_7s2gp")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1340402949]
-transform = Transform3D(-0.99939084, -0.018622277, -0.029514521, 0, 0.8457278, -0.5336145, 0.03489837, -0.53328943, -0.84521264, 0, 0, 0)
+transform = Transform3D(0.9953962, -0.047632843, 0.083171636, 0, 0.8677655, 0.49697396, -0.09584575, -0.49468598, 0.8637705, 3.7934332, 8.163579, 7.7222013)
+fov = 83.964294
+script = ExtResource("3_fgx5i")
