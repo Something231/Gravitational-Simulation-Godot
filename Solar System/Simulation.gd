@@ -3,8 +3,9 @@ extends Node
 const G: float = 6.67428e-11
 const Au: float = 149597870700
 var all_bodies: Array[GravityBody] = []
-@export var arb: float = 17520*10
+@export var arb: float = 17520
 var run_speed: float 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
@@ -28,7 +29,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var run_speed: float = delta * arb * 60
+	run_speed = delta * arb * 60
 	for b in all_bodies:
 		b.resolve_position(run_speed)
 	for b in all_bodies:
@@ -36,3 +37,10 @@ func _process(delta: float) -> void:
 	for b in all_bodies:
 		b.resolve_velocity(run_speed)
 	print((all_bodies[0].unscaled_position - all_bodies[1].unscaled_position).length()/Au)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.keycode == KEY_1:
+			arb = arb / 2
+		elif event.keycode == KEY_2:
+			arb = arb * 2
