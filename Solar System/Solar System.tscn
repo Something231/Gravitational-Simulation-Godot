@@ -32,10 +32,6 @@ mesh = SubResource("SphereMesh_8haie")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=2070999440]
 shape = SubResource("SphereShape3D_7s2gp")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Bodies/Sun" unique_id=1050449500]
-light_color = Color(0.61646324, 0.52745515, 0.25528225, 1)
-light_energy = 5.0
-
 [node name="Mercury" type="Node3D" parent="Bodies" unique_id=1123624914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 0)
 script = ExtResource("1_7s2gp")
@@ -106,7 +102,7 @@ shape = SubResource("SphereShape3D_7s2gp")
 [node name="Jupiter" type="Node3D" parent="Bodies" unique_id=1552268857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 0)
 script = ExtResource("1_7s2gp")
-mass = 1.8980000000000001
+mass = 1.898
 mass_mult = 27.0
 radius = 10.97
 circular_start = true

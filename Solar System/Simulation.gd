@@ -1,17 +1,30 @@
 extends Node
 
+const G: float = 6.67428e-11
+const Au: float = 149597870700
 var all_bodies: Array[GravityBody] = []
-@export var arb: float = 17520
+@export var arb: float = 17520*10
 var run_speed: float 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
 	all_bodies.clear()
+	var gravitational_parameter: float = 0
+	var total_mass: float = 0
 	for body in get_tree().get_nodes_in_group("Gravity_Affected"):
 		all_bodies.append(body)
-		if body.circular_start:
-			body.initial_velocity = Vector3(0, 0, sqrt(body.G * body.sunmass / body.unscaled_position.length()))
-			body.velocity = body.initial_velocity
+		total_mass += body.mass * 10**body.mass_mult
+	gravitational_parameter = total_mass * G
+	for i in all_bodies.size():
+		var b := all_bodies[i]
+		if b.circular_start:
+			if b.star_system == 1:
+				b.initial_velocity = Vector3(0, 0, b.direction * sqrt(G * b.sunmass / b.unscaled_position.length()))
+				b.velocity = b.initial_velocity
+			elif b.star_system == 2:
+				var next: GravityBody = all_bodies[(i+1) % all_bodies.size()]
+				b.initial_velocity = Vector3(0, 0, b.direction * (next.mass * pow(10, next.mass_mult) / total_mass) * sqrt(gravitational_parameter * (2/(b.unscaled_position - next.unscaled_position).length() - 1/(b.semi_major_axis_au*Au))))
+				b.velocity = b.initial_velocity
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -22,3 +35,4 @@ func _process(delta: float) -> void:
 		b.resolve_force(all_bodies)
 	for b in all_bodies:
 		b.resolve_velocity(run_speed)
+	print((all_bodies[0].unscaled_position - all_bodies[1].unscaled_position).length()/Au)
